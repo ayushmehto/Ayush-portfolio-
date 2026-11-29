@@ -1,0 +1,237 @@
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ayush Mehto | Web Developer</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{
+  --bg:#080808; --card:#141414; --card2:#1c1c1c; --text:#fff; --muted:#a1a1a1; --border:#262626; --accent:#fff; --accent-text:#000; --btn:#fff;
+}
+body.light{
+  --bg:#f4f4f5; --card:#ffffff; --card2:#f0f0f0; --text:#111; --muted:#666; --border:#e5e5e5; --accent:#111; --accent-text:#fff; --btn:#111;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',system-ui,sans-serif;scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);transition:.3s;overflow-x:hidden}
+a{color:var(--text);text-decoration:none}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:color-mix(in srgb, var(--bg) 85%, transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--border)}
+.logo{font-size:20px;font-weight:900;letter-spacing:.5px}
+.logo b{background:var(--text);color:var(--bg);padding:2px 9px;border-radius:7px;margin-left:5px}
+.nav-right{display:flex;align-items:center;gap:8px}
+.icon-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--border);background:var(--card);display:flex;align-items:center;justify-content:center;font-size:17px;cursor:pointer;color:var(--text)}
+.menu{display:none;position:fixed;top:64px;right:14px;background:var(--card);border:1px solid var(--border);border-radius:14px;width:210px;z-index:200;overflow:hidden;box-shadow:0 15px 40px rgba(0,0,0,.3)}
+.menu a{display:block;padding:14px 18px;border-bottom:1px solid var(--border);font-size:15px}
+.menu a:hover{background:var(--text);color:var(--bg)}
+.menu.show{display:block}
+
+/* HERO */
+.hero{padding:105px 20px 30px;text-align:center;position:relative}
+.hero:before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:300px;height:300px;background:radial-gradient(circle, rgba(255,255,255,.18), transparent 70%);filter:blur(20px);pointer-events:none}
+body.light .hero:before{background:radial-gradient(circle, rgba(0,0,0,.08), transparent 70%)}
+.hero-wrap{position:relative}
+.hero-img{width:158px;height:158px;object-fit:cover;border-radius:38px;border:3px solid var(--text);box-shadow:0 15px 35px rgba(0,0,0,.4);transform:rotate(-2deg)}
+.status{display:inline-flex;align-items:center;gap:7px;margin-top:18px;background:var(--card);border:1px solid var(--border);padding:7px 14px;border-radius:20px;font-size:12px;font-weight:700}
+.dot{width:8px;height:8px;background:#22c55e;border-radius:50%;box-shadow:0 0 0 4px rgba(34,197,94,.2);animation:pulse 1.5s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.4)}100%{box-shadow:0 0 0 8px rgba(34,197,94,0)}}
+.hero h1{font-size:42px;line-height:.95;margin-top:16px;font-weight:900;letter-spacing:-1px}
+.hero h1 span{font-size:42px;background:linear-gradient(90deg,#fff,#888);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+body.light .hero h1 span{background:linear-gradient(90deg,#111,#888);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.hero h3{font-size:17px;margin-top:10px;color:var(--muted);font-weight:600}
+.hero p{color:var(--muted);margin-top:12px;line-height:1.6;font-size:14.5px;max-width:360px;margin-left:auto;margin-right:auto}
+.btn-row{display:flex;justify-content:center;gap:10px;margin-top:22px;flex-wrap:wrap}
+.btn{padding:13px 22px;border-radius:30px;font-weight:700;font-size:14px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--text)}
+.btn-fill{background:var(--text);color:var(--bg)}
+.btn-ghost{background:transparent;color:var(--text)}
+.stats{display:flex;justify-content:center;gap:10px;margin-top:22px}
+.stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:13px 10px;flex:1;max-width:110px}
+.stat b{font-size:20px;display:block}
+.stat span{font-size:11px;color:var(--muted)}
+.socials{display:flex;justify-content:center;gap:12px;margin-top:20px}
+.socials a{width:46px;height:46px;border:1px solid var(--border);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--card);transition:.2s}
+.socials a:hover{transform:translateY(-3px);background:var(--text);color:var(--bg)}
+
+/* SECTIONS */
+section{padding:28px 20px}
+.head{display:flex;align-items:center;gap:10px;margin-bottom:16px}
+.head h2{font-size:22px;font-weight:800}
+.head .line{flex:1;height:1px;background:var(--border)}
+.head span{font-size:11px;background:var(--card);border:1px solid var(--border);padding:4px 9px;border-radius:20px;color:var(--muted)}
+.card{background:var(--card);border:1px solid var(--border);border-radius:20px;padding:20px;margin-bottom:13px}
+.card h3{font-size:17px;margin-bottom:7px}
+.card p{color:var(--muted);font-size:14px;line-height:1.65}
+.card small{color:var(--muted);font-size:12px}
+.pill{display:inline-block;background:var(--text);color:var(--bg);font-size:11px;font-weight:800;padding:5px 10px;border-radius:20px;margin-bottom:10px}
+
+/* SKILLS GRID */
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.skill{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:16px}
+.skill i{font-size:22px;margin-bottom:10px;display:block}
+.skill b{font-size:14px}
+.skill p{font-size:12px;color:var(--muted);margin-top:3px}
+.bar{height:6px;background:var(--border);border-radius:10px;margin-top:10px;overflow:hidden}
+.bar div{height:100%;background:var(--text);border-radius:10px}
+
+/* PROJECT */
+.proj-img{width:100%;height:165px;object-fit:cover;border-radius:14px;margin-bottom:12px;filter:grayscale(1)}
+.proj-tags{display:flex;gap:7px;flex-wrap:wrap;margin-top:10px}
+.proj-tags span{font-size:11px;border:1px solid var(--border);padding:5px 10px;border-radius:20px;background:var(--card2)}
+.link-arrow{margin-top:14px;display:inline-flex;gap:8px;align-items:center;font-weight:700;font-size:14px}
+.link-arrow i{transition:.3s}
+.link-arrow:hover i{transform:translateX(5px)}
+
+/* TIMELINE */
+.timeline{border-left:2px solid var(--border);margin-left:8px;padding-left:20px}
+.t-item{position:relative;padding-bottom:20px}
+.t-item:before{content:'';position:absolute;left:-27px;top:5px;width:13px;height:13px;background:var(--text);border-radius:50%;border:3px solid var(--bg);box-shadow:0 0 0 1px var(--border)}
+.t-item h4{font-size:15px}
+.t-item p{font-size:13px;color:var(--muted);margin-top:3px}
+
+/* CONTACT */
+.contact{background:var(--text);color:var(--bg);border-radius:22px;padding:26px;text-align:center}
+.contact h2{font-size:25px;line-height:1.2}
+.contact p{color:color-mix(in srgb, var(--bg) 65%, transparent);margin-top:9px;font-size:14px;line-height:1.5}
+.contact .cbtn{display:inline-block;margin-top:16px;background:var(--bg);color:var(--text);padding:13px 24px;border-radius:30px;font-weight:700;font-size:14px}
+.contact small{display:block;margin-top:12px;font-size:12px;opacity:.7}
+
+footer{padding:24px 20px 90px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--border)}
+footer b{color:var(--text);font-size:15px}
+footer .flinks{margin:12px 0;display:flex;justify-content:center;gap:16px}
+footer .flinks a{color:var(--muted)}
+
+#topBtn{position:fixed;bottom:20px;right:20px;width:50px;height:50px;border-radius:50%;background:var(--text);color:var(--bg);border:none;font-size:19px;cursor:pointer;display:none;align-items:center;justify-content:center;z-index:99;box-shadow:0 8px 25px rgba(0,0,0,.35)}
+#topBtn.show{display:flex}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Ayūsh<b>Mêhtō</b></div>
+  <div class="nav-right">
+    <!-- DARK / LIGHT MODE BUTTON -->
+    <button class="icon-btn" onclick="toggleTheme()" id="themeBtn"><i class="fa-solid fa-sun"></i></button>
+    <!-- THREE DOTS -->
+    <button class="icon-btn" onclick="toggleMenu()">⋮</button>
+  </div>
+</nav>
+<div class="menu" id="menu">
+  <a href="#home">🏠 Home</a>
+  <a href="#about">👤 About Me</a>
+  <a href="#skills">⚡ Skills</a>
+  <a href="#projects">💼 Projects</a>
+  <a href="#education">🎓 Education</a>
+  <a href="#contact">📩 Contact</a>
+</div>
+
+<div class="hero" id="home">
+  <div class="hero-wrap">
+    <img src="ayush.jpg" class="hero-img"><br>
+    <span class="status"><span class="dot"></span> AVAILABLE FOR NEW PROJECTS</span>
+    <h1>AYUSH<br><span>MEHTO</span></h1>
+    <h3>Web Developer & BCA Student</h3>
+    <p>I design and build clean, fast and modern websites. Based in Itarsi, Madhya Pradesh, learning and creating something new every day.</p>
+    <div class="btn-row">
+      <a href="#projects" class="btn btn-fill">View My Work <i class="fa-solid fa-arrow-right"></i></a>
+      <a href="#contact" class="btn btn-ghost">Hire Me</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>5+</b><span>Projects</span></div>
+      <div class="stat"><b>4+</b><span>Technologies</span></div>
+      <div class="stat"><b>100%</b><span>Dedication</span></div>
+    </div>
+    <div class="socials">
+      <a href="https://instagram.com/_ultimate_ayu_" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+      <a href="https://wa.me/918319516521" target="_blank"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="https://github.com/ayushmehto" target="_blank"><i class="fa-brands fa-github"></i></a>
+       <a href="https://www.linkedin.com/in/ayush-mehto-0a67a1272" target="_blank"><i class="fa-brands fa-linkedin-in"></i></a>
+    
+    </div>
+  </div>
+</div>
+
+<section id="about">
+  <div class="head"><h2>About Me</h2><div class="line"></div><span>01</span></div>
+  <div class="card">
+    <span class="pill">👋 HELLO, I'M AYUSH</span>
+    <h3>Turning Ideas Into Beautiful Websites</h3>
+    <p>I am a BCA student from Itarsi, Madhya Pradesh with a strong interest in Web Development and UI Design. I love to learn new technologies, experiment with designs and build projects from scratch.</p>
+    <br>
+    <p>📍 <b style="color:var(--text)">Location:</b> Itarsi, Madhya Pradesh, India<br>
+    🎓 <b style="color:var(--text)">Education:</b> BCA - Bachelor of Computer Applications<br>
+    💻 <b style="color:var(--text)">Focus:</b> Frontend Development & Modern UI<br>
+    🎯 <b style="color:var(--text)">Goal:</b> To become a Professional Full Stack Developer</p>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="head"><h2>My Skills</h2><div class="line"></div><span>02</span></div>
+  <div class="grid">
+    <div class="skill"><i class="fa-brands fa-html5" style="color:#ff5a00"></i><b>HTML</b><p>Structure & Semantic</p><div class="bar"><div style="width:90%"></div></div></div>
+    <div class="skill"><i class="fa-brands fa-css3-alt" style="color:#2196f3"></i><b>CSS</b><p>Modern Styling & Layout</p><div class="bar"><div style="width:85%"></div></div></div>
+    <div class="skill"><i class="fa-brands fa-js" style="color:#f7df1e"></i><b>JavaScript</b><p>Interactive Websites</p><div class="bar"><div style="width:70%"></div></div></div>
+    <div class="skill"><i class="fa-solid fa-code"></i><b>C Language</b><p>Programming Basics</p><div class="bar"><div style="width:75%"></div></div></div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="head"><h2>Featured Projects</h2><div class="line"></div><span>03</span></div>
+  <div class="card">
+    <img src="ayush.jpg" class="proj-img">
+    <span class="pill">⭐ FEATURED PROJECT</span>
+    <h3>Personal Portfolio Website</h3>
+    <small>HTML • CSS • JavaScript • 2026</small>
+    <p style="margin-top:8px">My first professional portfolio with Dark / Light mode, responsive design and modern UI. Built completely on mobile.</p>
+    <div class="proj-tags"><span>Responsive</span><span>Dark Mode</span><span>Modern UI</span></div>
+    <a href="#" class="link-arrow">View Project <i class="fa-solid fa-arrow-right"></i></a>
+  </div>
+  <div class="card">
+    <h3>🚀 Next Project - Coming Soon</h3>
+    <p>I am working on something exciting. Stay connected on Instagram for updates.</p>
+    <a href="https://instagram.com/_ultimate_ayu_" class="link-arrow">Follow Me <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+  </div>
+</section>
+
+<section id="education">
+  <div class="head"><h2>Education</h2><div class="line"></div><span>04</span></div>
+  <div class="timeline">
+    <div class="t-item"><h4>BCA - Bachelor of Computer Applications</h4><p>Currently Pursuing • Itarsi, MP</p></div>
+    <div class="t-item"><h4>Higher Secondary Education (12th)</h4><p>Completed • Madhya Pradesh</p></div>
+    <div class="t-item"><h4>Self Learning - Web Development</h4><p>HTML, CSS, JavaScript • Daily Practice</p></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact">
+    <h2>Let's Work<br>Together 🤝</h2>
+    <p>Have a project in mind? Or just want to say hello? My inbox is always open.</p>
+    <a href="https://wa.me/918319516521" class="cbtn"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+    <small>📧 ayushmehto94@email.com • 📍 Itarsi, MP, India</small>
+  </div>
+</section>
+
+<footer>
+  <b>AYUSH MEHTO</b>
+  <div class="flinks">
+    <a href="https://instagram.com/_ultimate_ayu_">Instagram</a>
+    <a href="https://github.com/ayushmehto">GitHub</a>
+    <a href="https://www.linkedin.com/in/ayush-mehto-0a67a1272">LinkedIn</a>
+  </div>
+  © 2026 Ayush Mehto. All Rights Reserved.<br>
+  Designed & Built by Ayush Mehto in Itarsi, MP
+</footer>
+
+<button id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})"><i class="fa-solid fa-arrow-up"></i></button>
+
+<script>
+function toggleMenu(){document.getElementById('menu').classList.toggle('show')}
+document.addEventListener('click',function(e){ if(!e.target.closest('.icon-btn') && !e.target.closest('.menu')){document.getElementById('menu').classList.remove('show')} });
+function toggleTheme(){
+  document.body.classList.toggle('light');
+  let btn=document.getElementById('themeBtn');
+  let isLight=document.body.classList.contains('light');
+  btn.innerHTML=isLight?'<i class="fa-solid fa-moon"></i>':'<i class="fa-solid fa-sun"></i>';
+}
+window.onscroll=function(){let b=document.getElementById('topBtn'); if(document.documentElement.scrollTop>350){b.classList.add('show')}else{b.classList.remove('show')}};
+</script>
+</body>
+  </html>
